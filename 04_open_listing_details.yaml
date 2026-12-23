@@ -1,0 +1,25 @@
+appId: com.offerup
+name: "04 - Open a PlayStation 5 listing and view its details"
+tags: [smoke]
+env:
+  SEARCH_TERM: "PlayStation 5"
+---
+- runFlow: subflows/launch_home.yaml
+- runFlow: subflows/search.yaml
+- tapOn:
+    id: "ItemFeedTile.Press"
+    text: "(?i).*playstation ?5.*"
+- extendedWaitUntil:
+    visible:
+      id: "ItemDetailMainContent1BasicInfo.Title"
+    timeout: 20000
+- assertVisible:
+    id: "ItemDetailMainContent1BasicInfo.Title"
+    text: "(?i).*playstation ?5.*"
+- assertVisible:
+    id: "ItemDetailMainContent1BasicInfo.Location.Text"
+- assertVisible:
+    id: "ItemDetailMainContent3SellerProfileButton"
+- assertVisible:
+    id: "ItemDetailScreenHeaderBackButton"
+- takeScreenshot: 04_listing_details

@@ -1,0 +1,11 @@
+# Maestro workspace config: runs the flows in this order and keeps going after a failure.
+flows:
+  - "*"
+executionOrder:
+  continueOnFailure: true
+  flowsOrder:
+    - "01 - App launches to the home feed"
+    - "02 - Browse Electronics and Media - Video games and Consoles"
+    - "03 - Search for PlayStation 5 and verify the results"
+    - "04 - Open a PlayStation 5 listing and view its details"
+    - "05 - Listing details show an asking price"

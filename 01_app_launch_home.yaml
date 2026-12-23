@@ -1,0 +1,21 @@
+appId: com.offerup
+name: "01 - App launches to the home feed"
+tags: [smoke]
+---
+- runFlow: subflows/launch_home.yaml
+- assertVisible:
+    id: "LandingPageScreen.Header.SearchBar"
+    text: "Search OfferUp"
+- assertVisible:
+    id: "LandingPageScreen.Header.LocationButton.LocationText"
+    text: ".+"  # any location chosen during onboarding
+- assertVisible: "For sale"
+- assertVisible: "Services"
+- assertVisible: "Jobs"
+- assertVisible:
+    id: "LandingPageScreen.feedGrid.listingGrid"
+- assertVisible:
+    id: "tab-bar-widget.tab.home"
+- assertVisible:
+    id: "tab-bar-widget.tab.account"
+- takeScreenshot: 01_home_feed

@@ -1,0 +1,28 @@
+# From the home feed, search for ${SEARCH_TERM} and land on the results grid.
+appId: com.offerup
+---
+- tapOn:
+    id: "LandingPageScreen.Header.SearchBar"
+- assertVisible:
+    id: "UnifiedHomeScreenSearchBarInput"
+- retry:
+    maxRetries: 3
+    commands:
+      - eraseText
+      - inputText: ${SEARCH_TERM}
+      - assertVisible:
+          id: "UnifiedHomeScreenSearchBarInput"
+          text: ${SEARCH_TERM}
+- pressKey: Enter
+- extendedWaitUntil:
+    visible:
+      id: "search-feed-screen.content.Header.SearchInput"
+    timeout: 20000
+# One-time "Get notified when new listings are posted" tip
+- tapOn:
+    id: "search-feed-screen.FeatureHighlightModal"
+    optional: true
+- extendedWaitUntil:
+    visible:
+      id: "ItemFeedTile.Press"
+    timeout: 20000

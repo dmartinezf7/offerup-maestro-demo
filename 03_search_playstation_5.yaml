@@ -1,0 +1,41 @@
+appId: com.offerup
+name: "03 - Search for PlayStation 5 and verify the results"
+tags: [smoke]
+env:
+  SEARCH_TERM: "PlayStation 5"
+---
+- runFlow: subflows/launch_home.yaml
+# Verify and select the search field
+- tapOn:
+    id: "LandingPageScreen.Header.SearchBar"
+- assertVisible:
+    id: "UnifiedHomeScreenSearchBarInput"
+    focused: true
+# Type the term and verify it was entered (retried: the keyboard can lag right after boot)
+- retry:
+    maxRetries: 3
+    commands:
+      - eraseText
+      - inputText: ${SEARCH_TERM}
+      - assertVisible:
+          id: "UnifiedHomeScreenSearchBarInput"
+          text: ${SEARCH_TERM}
+- takeScreenshot: 03a_search_term_entered
+- pressKey: Enter
+- extendedWaitUntil:
+    visible:
+      id: "search-feed-screen.content.Header.SearchInput"
+    timeout: 20000
+- tapOn:
+    id: "search-feed-screen.FeatureHighlightModal"
+    optional: true
+# Results header echoes the term, and listings mention it
+- assertVisible:
+    id: "search-feed-screen.content.Header.SearchInput"
+    text: ${SEARCH_TERM}
+- extendedWaitUntil:
+    visible:
+      id: "ItemFeedTile.Press"
+      text: "(?i).*playstation ?5.*"
+    timeout: 20000
+- takeScreenshot: 03b_search_results

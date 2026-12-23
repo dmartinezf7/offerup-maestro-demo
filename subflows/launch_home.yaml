@@ -1,0 +1,15 @@
+# Restart OfferUp (keeping the signed-in state and onboarding choices) and wait for the home feed.
+# Wrapped in retry: Maestro's link to the emulator occasionally drops for a moment
+# ("device offline") right when the app is force-stopped.
+appId: com.offerup
+---
+- retry:
+    maxRetries: 3
+    commands:
+      - launchApp:
+          appId: com.offerup
+          stopApp: true
+      - extendedWaitUntil:
+          visible:
+            id: "LandingPageScreen.Header.SearchBar"
+          timeout: 20000

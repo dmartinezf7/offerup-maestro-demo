@@ -1,0 +1,27 @@
+appId: com.offerup
+name: "02 - Browse Electronics and Media - Video games and Consoles"
+tags: [smoke]
+---
+- runFlow: subflows/launch_home.yaml
+- tapOn:
+    id: "LandingPageScreen.Header.SearchBar"
+- assertVisible: "Browse by category"
+# The search box opens the keyboard, which can cover the category list
+- hideKeyboard
+- tapOn:
+    id: ".category.1.touchable"
+    text: "Electronics & Media"
+- assertVisible: "View all"
+- scrollUntilVisible:
+    element: "Video games & Consoles"
+    direction: DOWN
+    timeout: 10000
+- takeScreenshot: 02a_category_expanded
+- tapOn: "Video games & Consoles"
+- extendedWaitUntil:
+    visible:
+      id: "ItemFeedTile.Press"
+    timeout: 20000
+- assertVisible:
+    id: "search-feed-screen.content.feedGrid.listingGrid"
+- takeScreenshot: 02b_category_results
